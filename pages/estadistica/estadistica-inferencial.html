@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Estadística inferencial de la producción de petróleo terrestre en Brasil: modelos discretos y continuos, pruebas de ajuste, intervalos de confianza, tamaño de muestra y validación con 2023 (muestra de enero de 2023).">
+  <title>Estadística inferencial · Producción de petróleo terrestre en Brasil</title>
+  <script>
+    (function () {
+      try { if (localStorage.getItem('sidebar-expanded') === '1') document.documentElement.classList.add('sidebar-expanded'); } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/css/estadistica-inferencial.css">
+  <script defer src="../../assets/js/plotly.min.js"></script>
+  <script defer src="../../assets/js/common.js"></script>
+  <script defer src="../../assets/js/sidebar.js"></script>
+  <script defer src="../../assets/js/aviso.js"></script>
+  <script defer src="../../assets/js/resumen-cifras.js?v=3"></script>
+  <script defer src="../../assets/js/estadistica-inferencial.js"></script>
+  <script defer src="../../assets/js/modelo-discreto.js"></script>
+  <script defer src="../../assets/js/variable-continua.js"></script>
+  <script defer src="../../assets/js/modelo-continuo.js"></script>
+  <script defer src="../../assets/js/inferencial-ampliacion.js"></script>
+  <script defer src="../../assets/js/indice-lateral.js"></script>
+</head>
+
+<body class="has-sidebar">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación lateral">
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Alternar menú lateral"
+        aria-expanded="false" aria-controls="sidebar">
+        <span class="sidebar-toggle-icon" aria-hidden="true">☰</span>
+      </button>
+      <a class="sidebar-brand" href="../../index.html" aria-label="Terra, inicio">
+        <img class="sidebar-logo" src="../../assets/img/bandera-brasil.svg" alt="" aria-hidden="true" />
+        <span class="sidebar-brand-text">
+          <span class="sidebar-title">Terra</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Navegación lateral">
+        <ul class="sidebar-list">
+          <li>
+            <a class="sidebar-link" href="../../index.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 11.5 12 4l9 7.5" />
+                <path d="M5.5 10.4V20h13v-9.6" />
+              </svg>
+              <span class="sidebar-link-label">Inicio</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../general/introduccion.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5Z" />
+                <path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5Z" />
+              </svg>
+              <span class="sidebar-link-label">Introducción</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../general/mapa.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" />
+                <path d="M9 4v14m6-12v14" />
+              </svg>
+              <span class="sidebar-link-label">Mapa interactivo</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="estadistica.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M18 6H7l6 6-6 6h11" />
+              </svg>
+              <span class="sidebar-link-label">Estadística Descriptiva</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link is-active" href="estadistica-inferencial.html" aria-current="page">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 20h18" />
+                <path d="M5 20c2-9 4-14 7-14s5 5 7 14" />
+                <path d="M12 6v14" />
+              </svg>
+              <span class="sidebar-link-label">Estadística Inferencial</span>
+            </a>
+          </li>
+          <a class="sidebar-link" href="../regresiones/regresion.html">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 20h16" />
+              <path d="M4 20V4" />
+              <circle cx="8" cy="15" r="1.2" />
+              <circle cx="12" cy="11" r="1.2" />
+              <circle cx="17" cy="9" r="1.2" />
+              <path d="M6 17 19 6" />
+            </svg>
+            <span class="sidebar-link-label">Regresión</span>
+          </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../general/machine-learning.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="2.5" />
+                <circle cx="6" cy="6" r="1.5" />
+                <circle cx="18" cy="6" r="1.5" />
+                <circle cx="12" cy="20" r="1.5" />
+                <path d="M10.2 10.2 7.3 7.3M13.8 10.2l2.9-2.9M12 14.5v4" />
+              </svg>
+              <span class="sidebar-link-label">Machine Learning</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../general/conclusiones.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12.5 9.5 17 19 7" />
+              </svg>
+              <span class="sidebar-link-label">Conclusiones</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../general/herramientas.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.7-7.7" />
+                <path d="M4 4l5 5" />
+              </svg>
+              <span class="sidebar-link-label">Herramientas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+      <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+      <header class="site-header">
+        <div class="container header-inner">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+            aria-controls="sidebar">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <a class="brand" href="../../index.html" aria-label="Terra, inicio">
+            
+            <span class="brand-word">Terra</span>
+            <span class="brand-caption">Proyecto de Estadística</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="contenido">
+        <section class="page-hero" aria-labelledby="inferencial-titulo">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+            <source src="../../assets/video/video-inferencial.mp4" type="video/mp4">
+            Tu navegador no admite la reproducción de este video.
+          </video>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="container hero-content">
+            <p class="section-kicker">04 / Análisis inferencial · 4.2</p>
+            <h1 id="inferencial-titulo">Estadística inferencial.</h1>
+            <p class="aside-meta">Enero de 2023 · Brasil</p>
+            <p class="page-lead">Modelos de probabilidad para la producción de petróleo terrestre por pozo: variables aleatorias discretas y continuas, pruebas de ajuste, estimación e intervalos de confianza.</p>
+          </div>
+        </section>
+
+        <section class="section resumen-clave" id="resumen-inferencial" aria-labelledby="resumen-inferencial-titulo">
+          <div class="container">
+            <p class="section-kicker">En números</p>
+            <h2 id="resumen-inferencial-titulo" class="subsection-title">Resumen del análisis inferencial</h2>
+            <dl class="stat-metrics resumen-metrics">
+              <div>
+                <dt>Muestra (n)</dt>
+                <dd><span class="metric-value" data-target="5308" data-decimals="0">5.308</span> <span
+                    class="metric-unit">pozos</span></dd>
+              </div>
+              <div>
+                <dt>Media de Y · IC del 95 %</dt>
+                <dd><span class="metric-value" data-target="12.98" data-decimals="2">12,98</span> <span
+                    class="metric-unit">[12,02; 13,93]</span></dd>
+              </div>
+              <div>
+                <dt>Mediana de Y observada</dt>
+                <dd><span class="metric-value" data-target="4.99" data-decimals="2">4,99</span> <span
+                    class="metric-unit">bbl/día</span></dd>
+              </div>
+              <div>
+                <dt>Modelo continuo seleccionado</dt>
+                <dd>Lognormal <span class="metric-unit">r = 0,993</span></dd>
+              </div>
+            </dl>
+
+
+
+            <h3 class="tdf-subtitle">Veredicto de cada modelo</h3>
+            <p class="section-intro">Cifras tomadas de los scripts de R (<code>R Inferencial/</code>). Cada modelo se evalúa sobre su propia variable; por eso el tamaño de muestra cambia de una tarjeta a otra.</p>
+            <details class="var-card" open>
+              <summary><span class="var-card-tipo">Cualitativa ordinal · Nivel de producción · n = 5.470</span><span
+                  class="var-card-titulo">Uniforme</span><span class="var-card-preview var-card-veredicto">χ² = 1.587,64
+                  · gl 2 · p &lt; 0,001 · se rechaza</span></summary>
+              <p>Se rechaza la hipótesis de equiprobabilidad (1/3 por estrato). El 53,53 % de los pozos produce 5 bbl/día o menos; el 90,09 % queda por debajo de 25 bbl/día y solo el 9,91 % (542 pozos) supera ese umbral: la producción terrestre se concentra en los estratos bajo y medio.</p>
+            </details>
+            <details class="var-card" open>
+              <summary><span class="var-card-tipo">Discreta · Estado operacional · n = 4.496</span><span
+                  class="var-card-titulo">Binomial</span><span class="var-card-preview var-card-veredicto">χ² = 213,26 ·
+                  gl 1 · p &lt; 0,001 · se rechaza</span></summary>
+              <p>B(2; p̂ = 0,4334). El test rechaza la igualdad exacta por el tamaño de la muestra, pero el modelo reproduce la forma unimodal centrada en Maduro: 59,85 % observado frente a 49,11 % teórico, con Nuevo en 26,73 % (32,11 % teórico) y Antiguo en 13,41 % (18,78 % teórico).</p>
+            </details>
+            <details class="var-card" open>
+              <summary><span class="var-card-tipo">Continua · Agua por pozo · n = 4.926</span><span
+                  class="var-card-titulo">Exponencial</span><span class="var-card-preview var-card-veredicto">λ̂₁ =
+                  0,0242 · λ̂₂ = 0,0039 · dos zonas</span></summary>
+              <p>Un único exponencial no recoge los dos regímenes; con corte en 150 bbl/día, cada zona se ajusta por separado. Zona 1 (57,67 %, x̄₁ = 41,38 bbl/día) y Zona 2 (42,33 %, x̄₂ = 404,59 bbl/día). La media global se estima en [189,78; 200,68] bbl/día con un 95 % de confianza.</p>
+            </details>
+            <details class="var-card" open>
+              <summary><span class="var-card-tipo">Continua · Concentración de metano · n = 4.019</span><span
+                  class="var-card-titulo">Normal</span><span class="var-card-preview var-card-veredicto">μ̂₁ = 66,80 % ·
+                  μ̂₂ = 85,03 % · dos poblaciones</span></summary>
+              <p>Una sola normal no recoge la bimodalidad del metano; con corte en 74 %, cada zona es simétrica. Zona 1 [56–74 %] (39,91 %, σ̂₁ = 3,08 %) y Zona 2 (&gt; 74 % a 99 %] (60,09 %, σ̂₂ = 6,22 %). En la Zona 1, la media (66,80 %) y la mediana (66,97 %) casi coinciden; la media global queda en [77,44; 78,08] % con un 95 % de confianza.</p>
+            </details>
+            <details class="var-card" open>
+              <summary><span class="var-card-tipo">Continua · Petróleo por pozo · n = 5.146</span><span
+                  class="var-card-titulo">Log-Normal (elegido)</span><span
+                  class="var-card-preview var-card-veredicto">μ̂ = 1,5063 · σ̂ = 1,5040 · mediana 4,51 bbl/día</span>
+              </summary>
+              <p>Es el modelo seleccionado para el óleo: recoge la cola derecha y la concentración inicial (50,60 % de los pozos por debajo de 5 bbl/día frente al 53,50 % teórico). La mediana teórica (4,51 bbl/día) acompaña a la observada (4,90 bbl/día), y su intervalo del 95 % es [4,33; 4,70] bbl/día.</p>
+            </details>
+            <details class="var-card" open>
+              <summary><span class="var-card-tipo">Discreta · Días de parada y pozos por campo · n = 4.404 pozos y 165
+                  campos</span><span class="var-card-titulo">Poisson y Geométrico</span><span
+                  class="var-card-preview var-card-veredicto">Poisson λ̂₁ = 0,2740 · Geométrico p̂₁ = 0,6392</span>
+              </summary>
+              <p>Ambos modelos se ajustan por zonas. Poisson, con corte en 3 días de parada: la Zona 1 (81,45 %, IC del 95 % [0,2571; 0,2917]) predice un 76,03 % de pozos sin interrupciones frente al 81,85 % observado, y la Zona 2 (18,55 %, λ̂₂ = 4,9119). Geométrico, con corte en 3 pozos por campo: Zona 1 (75,15 %, IC del 95 % [0,5919; 0,6947]) y Zona 2 (24,85 %, p̂₂ = 0,1898).</p>
+            </details>
+            <noscript>
+              <p class="status status-error">Las tablas y los gráficos de esta página se generan con JavaScript. Las cifras clave están en este resumen; para ver el resto, activa JavaScript y abre la página desde un servidor (python3 -m http.server).</p>
+            </noscript>
+          </div>
+        </section>
+
+        <section class="section modelos-seccion" id="modelos-distribucion"
+          aria-labelledby="modelos-distribucion-titulo">
+          <div class="container">
+            <p class="section-kicker">4.2 · Modelos de probabilidad</p>
+            <h2 id="modelos-distribucion-titulo" class="subsection-title">Distribuciones de probabilidad aplicadas al análisis</h2>
+            <p class="section-intro">Distribuciones candidatas para describir el comportamiento de las variables de producción. Cada tarjeta enlaza con el análisis en el que se ajusta el modelo y se evalúa su bondad.</p>
+            <!-- Cada tarjeta enlaza con su informe local en pages/estadistica/inferencial/. -->
+            <div class="modelos-grid" id="modelos-grid">
+              <article class="modelo-card">
+                <div class="modelo-card-figura"><svg class="modelo-svg"
+                    viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                    <circle cx="210" cy="80" r="56" fill="#fef3c7" opacity="0.85" />
+                    <circle cx="22" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <rect x="46" y="104" width="20" height="16" rx="6" fill="#e6a82e" />
+                    <circle cx="56" cy="92" r="4" fill="#0e2f29" />
+                    <rect x="81" y="86" width="20" height="34" rx="6" fill="#0e2f29" />
+                    <circle cx="91" cy="74" r="4" fill="#e6a82e" />
+                    <rect x="116" y="64" width="20" height="56" rx="6" fill="#e6a82e" />
+                    <circle cx="126" cy="52" r="4" fill="#0e2f29" />
+                    <rect x="151" y="50" width="20" height="70" rx="6" fill="#0e2f29" />
+                    <circle cx="161" cy="38" r="4" fill="#e6a82e" />
+                    <rect x="186" y="60" width="20" height="60" rx="6" fill="#e6a82e" />
+                    <circle cx="196" cy="48" r="4" fill="#0e2f29" />
+                    <rect x="221" y="80" width="20" height="40" rx="6" fill="#0e2f29" />
+                    <circle cx="231" cy="68" r="4" fill="#e6a82e" />
+                    <rect x="256" y="98" width="20" height="22" rx="6" fill="#e6a82e" />
+                    <circle cx="266" cy="86" r="4" fill="#0e2f29" />
+                    <line x1="32" y1="120" x2="288" y2="120" stroke="#0e2f29" stroke-width="2.5"
+                      stroke-linecap="round" />
+                  </svg></div>
+                <div class="modelo-card-cuerpo">
+                  <h3 class="modelo-card-titulo">Modelo Binomial</h3>
+                  <p class="modelo-card-variable">Variable analizada: Estado operacional</p><a class="modelo-card-enlace"
+                    href="inferencial/Modelo_Binomial_Estado_Operacional.html">Consultar el análisis completo <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <article class="modelo-card">
+                <div class="modelo-card-figura"><svg class="modelo-svg"
+                    viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                    <circle cx="210" cy="80" r="56" fill="#fef3c7" opacity="0.85" />
+                    <circle cx="22" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <rect x="62" y="56" width="48" height="64" rx="6" fill="#e6a82e" stroke="#0e2f29"
+                      stroke-width="2.5" />
+                    <circle cx="86" cy="132" r="3" fill="#0e2f29" />
+                    <rect x="136" y="56" width="48" height="64" rx="6" fill="#0e2f29" stroke="#0e2f29"
+                      stroke-width="2.5" />
+                    <circle cx="160" cy="132" r="3" fill="#0e2f29" />
+                    <rect x="210" y="56" width="48" height="64" rx="6" fill="#e6a82e" stroke="#0e2f29"
+                      stroke-width="2.5" />
+                    <circle cx="234" cy="132" r="3" fill="#0e2f29" />
+                    <line x1="32" y1="120" x2="288" y2="120" stroke="#0e2f29" stroke-width="2.5"
+                      stroke-linecap="round" />
+                  </svg></div>
+                <div class="modelo-card-cuerpo">
+                  <h3 class="modelo-card-titulo">Modelo Uniforme</h3>
+                  <p class="modelo-card-variable">Variable analizada: Nivel de producción</p><a class="modelo-card-enlace"
+                    href="inferencial/index.html">Consultar el análisis completo <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <article class="modelo-card">
+                <div class="modelo-card-figura"><svg class="modelo-svg"
+                    viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                    <circle cx="210" cy="80" r="56" fill="#fef3c7" opacity="0.85" />
+                    <circle cx="22" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <rect x="38" y="46" width="38" height="72" rx="4" fill="#e6a82e" stroke="#0e2f29"
+                      stroke-width="2" />
+                    <rect x="82" y="62" width="38" height="56" rx="4" fill="#e6a82e" stroke="#0e2f29"
+                      stroke-width="2" />
+                    <rect x="126" y="76" width="38" height="42" rx="4" fill="#e6a82e" stroke="#0e2f29"
+                      stroke-width="2" />
+                    <rect x="170" y="88" width="38" height="30" rx="4" fill="#e6a82e" stroke="#0e2f29"
+                      stroke-width="2" />
+                    <rect x="214" y="98" width="38" height="20" rx="4" fill="#e6a82e" stroke="#0e2f29"
+                      stroke-width="2" />
+                    <path d="M40 44 C 92 44 120 106 278 112" fill="none" stroke="#0e2f29" stroke-width="3"
+                      stroke-linecap="round" />
+                    <circle cx="40" cy="44" r="5" fill="#fef3c7" stroke="#0e2f29" stroke-width="2.5" />
+                  </svg></div>
+                <div class="modelo-card-cuerpo">
+                  <h3 class="modelo-card-titulo">Modelo Exponencial</h3>
+                  <p class="modelo-card-variable">Variable analizada: Años activo</p><a class="modelo-card-enlace"
+                    href="inferencial/Modelo_Exponencial_Produccion_Agua_v2.html">Consultar el análisis completo <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <article class="modelo-card">
+                <div class="modelo-card-figura"><svg class="modelo-svg"
+                    viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                    <circle cx="210" cy="80" r="56" fill="#fef3c7" opacity="0.85" />
+                    <circle cx="22" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <path d="M46 118 C 96 118 104 44 160 44 L160 118 Z" fill="#e6a82e" />
+                    <path d="M274 118 C 224 118 216 44 160 44 L160 118 Z" fill="#0e2f29" />
+                    <path d="M46 118 C 96 118 104 44 160 44 C 216 44 224 118 274 118" fill="none" stroke="#0e2f29"
+                      stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="32" y1="118" x2="288" y2="118" stroke="#0e2f29" stroke-width="2.5"
+                      stroke-linecap="round" />
+                  </svg></div>
+                <div class="modelo-card-cuerpo">
+                  <h3 class="modelo-card-titulo">Modelo Normal</h3>
+                  <p class="modelo-card-variable">Variable analizada: Longitud</p><a class="modelo-card-enlace"
+                    href="inferencial/Modelo_Normal_Concentracion_Metano_v2.html">Consultar el análisis completo <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <article class="modelo-card">
+                <div class="modelo-card-figura"><svg class="modelo-svg"
+                    viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                    <circle cx="210" cy="80" r="56" fill="#fef3c7" opacity="0.85" />
+                    <circle cx="22" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <line x1="60" y1="34" x2="60" y2="120" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="100" y1="34" x2="100" y2="120" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="140" y1="34" x2="140" y2="120" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="180" y1="34" x2="180" y2="120" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="220" y1="34" x2="220" y2="120" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="260" y1="34" x2="260" y2="120" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="44" y1="40" x2="276" y2="40" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="44" y1="60" x2="276" y2="60" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="44" y1="80" x2="276" y2="80" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="44" y1="100" x2="276" y2="100" stroke="#e7e0d2" stroke-width="1" />
+                    <line x1="44" y1="120" x2="276" y2="120" stroke="#e7e0d2" stroke-width="1" />
+                    <path d="M44 118 C 74 116 82 46 122 46 C 168 46 186 112 282 116 L282 118 Z" fill="#e6a82e"
+                      opacity="0.18" />
+                    <path d="M44 118 C 74 116 82 46 122 46 C 168 46 186 112 282 116" fill="none" stroke="#0e2f29"
+                      stroke-width="3" stroke-linecap="round" />
+                    <circle cx="122" cy="46" r="5" fill="#fef3c7" stroke="#0e2f29" stroke-width="2.5" />
+                    <circle cx="172" cy="76" r="5" fill="#fef3c7" stroke="#0e2f29" stroke-width="2.5" />
+                    <circle cx="236" cy="106" r="5" fill="#fef3c7" stroke="#0e2f29" stroke-width="2.5" />
+                  </svg></div>
+                <div class="modelo-card-cuerpo">
+                  <h3 class="modelo-card-titulo">Modelo Log-Normal</h3>
+                  <p class="modelo-card-variable">Variable analizada: Producción acumulada</p><a class="modelo-card-enlace"
+                    href="inferencial/Modelo_LogNormal_Produccion_Petroleo_v2.html">Consultar el análisis completo <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <article class="modelo-card">
+                <div class="modelo-card-figura"><svg class="modelo-svg"
+                    viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                    <circle cx="210" cy="80" r="56" fill="#fef3c7" opacity="0.85" />
+                    <circle cx="22" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="22" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="30" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="26" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="34" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <circle cx="38" cy="42" r="1.9" fill="#0e2f29" opacity="0.32" />
+                    <line x1="52" y1="120" x2="52" y2="46" stroke="#e6a82e" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="52" cy="46" r="5.5" fill="#fef3c7" stroke="#e6a82e" stroke-width="2.5" />
+                    <line x1="85" y1="120" x2="85" y2="58" stroke="#0e2f29" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="85" cy="58" r="5.5" fill="#fef3c7" stroke="#0e2f29" stroke-width="2.5" />
+                    <line x1="118" y1="120" x2="118" y2="74" stroke="#e6a82e" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="118" cy="74" r="5.5" fill="#fef3c7" stroke="#e6a82e" stroke-width="2.5" />
+                    <line x1="151" y1="120" x2="151" y2="88" stroke="#0e2f29" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="151" cy="88" r="5.5" fill="#fef3c7" stroke="#0e2f29" stroke-width="2.5" />
+                    <line x1="184" y1="120" x2="184" y2="98" stroke="#e6a82e" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="184" cy="98" r="5.5" fill="#fef3c7" stroke="#e6a82e" stroke-width="2.5" />
+                    <line x1="217" y1="120" x2="217" y2="106" stroke="#0e2f29" stroke-width="3"
+                      stroke-linecap="round" />
+                    <circle cx="217" cy="106" r="5.5" fill="#fef3c7" stroke="#0e2f29" stroke-width="2.5" />
+                    <line x1="250" y1="120" x2="250" y2="111" stroke="#e6a82e" stroke-width="3"
+                      stroke-linecap="round" />
+                    <circle cx="250" cy="111" r="5.5" fill="#fef3c7" stroke="#e6a82e" stroke-width="2.5" />
+                    <line x1="32" y1="120" x2="288" y2="120" stroke="#0e2f29" stroke-width="2.5"
+                      stroke-linecap="round" />
+                  </svg></div>
+                <div class="modelo-card-cuerpo">
+                  <h3 class="modelo-card-titulo">Modelo Poisson y Geométrico</h3>
+                  <p class="modelo-card-variable">Variable analizada: Range</p><a class="modelo-card-enlace"
+                    href="inferencial/Modelo_Poisson_y_Geometrico_v2.html">Consultar el análisis completo <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-row">
+          <div>
+            <p class="footer-location">Proyecto académico · Enero de 2023, Brasil</p>
+          </div>
+          <div>
+            <p class="footer-label">Fuente de los datos</p>
+            <p>ANP (Brasil) · Datos agregados por pozo y Estado</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script defer src="../../assets/js/fondo-sismica.js"></script>
+</body>
+
+</html>
