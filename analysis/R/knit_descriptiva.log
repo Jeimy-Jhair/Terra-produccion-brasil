@@ -1,0 +1,33 @@
+actividad | OK
+agua | OK
+altitud | ERROR: Can't select columns that don't exist.
+✖ Column `pozo` doesn't exist.
+api | OK
+campo | OK
+categoria | ERROR: Can't select columns that don't exist.
+✖ Column `pozo` doesn't exist.
+clase_api | OK
+clase_profundidad | ERROR: file choice cancelled
+condensado | OK
+cuenca | OK
+dias | OK
+direccion | ERROR: Can't select columns that don't exist.
+✖ Column `pozo` doesn't exist.
+estado | OK
+gas_asociado | OK
+gas_no_asociado | OK
+gas_total | OK
+horas | OK
+instalacion | OK
+latitud | ERROR: Can't select columns that don't exist.
+✖ Column `pozo` doesn't exist.
+longitud | ERROR: Can't select columns that don't exist.
+✖ Column `pozo` doesn't exist.
+nivel_produccion | OK
+oleo | OK
+operador | OK
+pozos_campo | OK
+produce_gas | OK
+produce_oleo | OK
+profundidad | ERROR: Can't select columns that don't exist.
+✖ Column `pozo` doesn't exist.
