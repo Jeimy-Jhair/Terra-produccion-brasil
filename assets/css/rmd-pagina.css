@@ -1,0 +1,238 @@
+/* Integración de los informes generados desde R Markdown (.Rmd) con el diseño del sitio Terra.
+   Se carga después del CSS propio de cada informe, así que sus reglas prevalecen. */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/fraunces-latin.woff2") format("woff2");
+}
+
+:root {
+  --paper: #F5F0E6;
+  --paper-2: #EDEAE4;
+  --ink: #0B221E;
+  --ink-soft: #2C3531;
+  --basin: #0e2f29;
+  --oil: #8C6D46;
+  --oil-deep: #6F5335;
+  --oil-light: #D2AF74;
+  --moss: #6d8b78;
+  --line: #D8D2C5;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Archivo", "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: var(--sans) !important;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--serif) !important;
+  color: var(--ink) !important;
+  letter-spacing: .01em;
+}
+
+h1.title {
+  font-size: clamp(30px, 4vw, 44px) !important;
+  font-weight: 500 !important;
+  margin-top: 28px !important;
+}
+
+h3.subtitle, h4.author, h4.date {
+  color: var(--oil) !important;
+  font-family: var(--sans) !important;
+}
+
+a { color: var(--oil-deep); }
+a:hover, a:focus { color: var(--ink); }
+
+::selection { background: var(--oil); color: var(--paper); }
+
+/* Barra superior del sitio */
+
+.rmd-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 12px clamp(18px, 4vw, 40px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.rmd-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.rmd-brand-word {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rmd-brand-caption {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--oil);
+}
+
+.rmd-topnav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.rmd-topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.rmd-topnav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--oil);
+}
+
+.rmd-topnav a.rmd-topnav-current {
+  color: var(--ink);
+  border-bottom-color: var(--oil);
+}
+
+/* Cuerpo del informe */
+
+.main-container {
+  max-width: 1180px;
+  padding-inline: clamp(18px, 4vw, 40px);
+  padding-bottom: 64px;
+}
+
+.section.level1 {
+  background: var(--paper-2) !important;
+  border-left: 3px solid var(--oil-light);
+  border-radius: 0 8px 8px 0 !important;
+  padding: 10px 20px 18px !important;
+}
+
+.section.level2,
+.section.level3 {
+  margin-top: 28px;
+}
+
+pre {
+  background: #FBEFC8 !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--oil) !important;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+code {
+  color: var(--oil-deep);
+  background: rgba(140, 109, 70, .08);
+  border-radius: 3px;
+}
+
+pre code { background: transparent; color: var(--ink); }
+
+.table > caption { color: var(--oil); }
+.table caption { caption-side: top; }
+
+/* Tabla de contenido flotante */
+
+.tocify {
+  top: 78px !important;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--oil) !important;
+  border-radius: 6px !important;
+  font-family: var(--sans);
+  font-size: 12.5px;
+}
+
+.tocify .list-group-item {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 0;
+  border-radius: 0;
+  padding: 5px 10px;
+}
+
+.tocify .list-group-item:hover { background: rgba(140, 109, 70, .08); color: var(--ink); }
+
+.tocify .list-group-item.active,
+.tocify .list-group-item.active:hover,
+.tocify .list-group-item.active:focus {
+  background: var(--oil) !important;
+  border-color: var(--oil) !important;
+  color: var(--paper) !important;
+}
+
+/* Pie del informe */
+
+.rmd-footer {
+  margin-top: 48px;
+  padding: 26px clamp(18px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.rmd-footer-inner {
+  max-width: 1180px;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.rmd-footer p { margin: 0; }
+.rmd-footer a { color: var(--oil-deep); text-decoration: none; }
+.rmd-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .tocify { display: none !important; }
+  .toc-content { margin-left: 0 !important; width: 100% !important; }
+}
+
+@media (max-width: 560px) {
+  .rmd-topbar { padding: 10px 16px; }
+  .rmd-topnav { gap: 12px; font-size: 11px; }
+  .rmd-brand-caption { display: none; }
+  h1.title { font-size: 28px !important; }
+}
