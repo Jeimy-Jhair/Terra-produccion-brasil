@@ -138,8 +138,8 @@ Todos los JSON de ejecución viven en [`analysis/data/`](analysis/data). El CSV 
 No hay instalación ni build. Solo necesitas un servidor estático (abrir el HTML con doble clic **no funciona**, porque el navegador bloquea `fetch()` sobre `file://`).
 
 ```bash
-git clone https://github.com/alejandraplaces-a11y/Pagina_Web_Estadistica.git
-cd Pagina_Web_Estadistica
+git clone https://github.com/Jeimy-Jhair/Terra-produccion-brasil.git
+cd Terra-produccion-brasil
 python3 -m http.server 8000
 ```
 
