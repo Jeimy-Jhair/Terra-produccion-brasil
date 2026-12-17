@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Terra: análisis académico de la producción terrestre de petróleo en Brasil a partir de los registros de enero de 2023.">
+  <title>Introducción · Producción de petróleo terrestre en Brasil</title>
+  <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      try { if (localStorage.getItem('sidebar-expanded') === '1') document.documentElement.classList.add('sidebar-expanded'); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/estadistica.css">
+  <link rel="stylesheet" href="../../assets/css/ubicacion.css">
+  <script defer src="../../assets/js/common.js"></script>
+  <script defer src="../../assets/js/main.js"></script>
+  <script defer src="../../assets/js/sidebar.js"></script>
+  <script defer src="../../assets/js/aviso.js"></script>
+</head>
+<body class="has-sidebar">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación lateral">
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Alternar menú lateral" aria-expanded="false" aria-controls="sidebar">
+        <span class="sidebar-toggle-icon" aria-hidden="true">☰</span>
+      </button>
+      <a class="sidebar-brand" href="../../index.html" aria-label="Terra, inicio">
+        <img class="sidebar-logo" src="../../assets/img/bandera-brasil.svg" alt="" aria-hidden="true" />
+        <span class="sidebar-brand-text">
+          <span class="sidebar-title">Terra</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Navegación lateral">
+        <ul class="sidebar-list">
+          <li>
+            <a class="sidebar-link" href="../../index.html#inicio">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.4V20h13v-9.6"/></svg>
+              <span class="sidebar-link-label">Inicio</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link is-active" href="introduccion.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5Z"/></svg>
+              <span class="sidebar-link-label">Introducción</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="mapa.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14m6-12v14"/></svg>
+              <span class="sidebar-link-label">Mapa interactivo</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../estadistica/estadistica.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6H7l6 6-6 6h11"/></svg>
+              <span class="sidebar-link-label">Estadística Descriptiva</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../estadistica/estadistica-inferencial.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M5 20c2-9 4-14 7-14s5 5 7 14"/><path d="M12 6v14"/></svg>
+              <span class="sidebar-link-label">Estadística Inferencial</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../regresiones/regresion.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M4 20V4"/><circle cx="8" cy="15" r="1.2"/><circle cx="12" cy="11" r="1.2"/><circle cx="17" cy="9" r="1.2"/><path d="M6 17 19 6"/></svg>
+              <span class="sidebar-link-label">Regresión</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="machine-learning.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.5"/><circle cx="6" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="12" cy="20" r="1.5"/><path d="M10.2 10.2 7.3 7.3M13.8 10.2l2.9-2.9M12 14.5v4"/></svg>
+              <span class="sidebar-link-label">Machine Learning</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="conclusiones.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 9.5 17 19 7"/></svg>
+              <span class="sidebar-link-label">Conclusiones</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="herramientas.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.7-7.7"/><path d="M4 4l5 5"/></svg>
+              <span class="sidebar-link-label">Herramientas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="app-main">
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <noscript><p class="noscript">Este análisis obtiene sus datos mediante JavaScript. Actívalo para consultar las cifras y los gráficos.</p></noscript>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <a class="brand" href="../../index.html" aria-label="Terra, volver al inicio">
+        
+        <span class="brand-word">Terra</span>
+        <span class="brand-caption">Proyecto de Estadística</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#planteamiento">Planteamiento</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#objetivos">Objetivos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-hero" aria-labelledby="introduccion-titulo">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="../../assets/video/video-completo.mp4" type="video/mp4">
+        Tu navegador no admite la reproducción de este video.
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="section-kicker">01 / Introducción</p>
+        <h1 id="introduccion-titulo">Introducción al estudio.</h1>
+        <p class="aside-meta">Enero de 2023 · Brasil</p>
+        <p class="page-lead">Planteamiento del problema, localización geográfica de la producción terrestre y objetivos del análisis estadístico.</p>
+      </div>
+    </section>
+
+    <section class="section context-section" id="planteamiento" aria-labelledby="planteamiento-title">
+      <div class="container context-grid">
+        <div class="context-aside" data-reveal>
+          <p class="section-kicker">Planteamiento del problema</p>
+          <h2 id="planteamiento-title">Problema de investigación.</h2>
+        </div>
+
+        <div class="context-body">
+          <p class="status" id="estado-planteamiento" role="status">Cargando el planteamiento…</p>
+          <div id="planteamiento-contenido" hidden>
+            <div class="prose" id="problema" data-reveal>
+              <p>Brasil figura entre los mayores productores de hidrocarburos de América Latina, y su producción cambia mucho de un pozo a otro y de un campo a otro, lo que complica reconocer las zonas más productivas. Este estudio aplica un modelo estadístico a los datos de producción por pozo de Brasil (ANP) con el fin de obtener información útil para comprender ese comportamiento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ubicacion" aria-labelledby="ubicacion-title">
+      <div class="container">
+        <div class="method-head" data-reveal>
+          <p class="section-kicker">Ubicación geográfica</p>
+          <h2 id="ubicacion-title">Localización de la producción.</h2>
+          <p>La producción terrestre de Brasil se reparte entre sus Estados. Con base en los datos abiertos de la ANP, el mapa resume el óleo producido y los pozos únicos por Estado en enero de 2023.</p>
+        </div>
+
+        <figure class="map-frame">
+          <div class="map-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Brasil · producción terrestre según Estado</span></div>
+          <video class="map-video" controls autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Mapa de Brasil: producción terrestre de petróleo por Estado, enero de 2023">
+            <source src="../../assets/video/mapa-datos.mp4" type="video/mp4">
+            Tu navegador no admite la reproducción de este video.
+          </video>
+          <figcaption class="map-caption">Fuente: ANP · 2023_01_producao_Terra.csv · Datos agregados por Estado.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section method-section" id="objetivos" aria-labelledby="objetivos-title">
+      <div class="container">
+        <div class="method-head" data-reveal>
+          <p class="section-kicker">Objetivos</p>
+          <h2 id="objetivos-title">Objetivos de la investigación.</h2>
+        </div>
+
+        <div class="objectives-grid" data-reveal>
+          <div class="objective-block">
+            <h3 id="objetivo-general-title">Objetivo general del estudio</h3>
+            <p id="objetivo-general">Analizar desde la estadística la producción de petróleo, gas natural y agua de los pozos terrestres de Brasil en enero de 2023, usando los datos abiertos de la ANP.</p>
+          </div>
+
+          <div class="objective-block" id="objetivos-especificos">
+            <h3>Objetivos específicos</h3>
+            <ol>
+              <li>Caracterizar la producción por pozo según estado, cuenca, campo y operador con tablas de frecuencias, gráficos e indicadores.</li>
+              <li>Ajustar modelos de probabilidad a las variables de producción y valorar su bondad de ajuste.</li> 
+              <li>Desarrollar modelos de regresión y de machine learning capaces de explicar y predecir la producción de óleo.</li> 
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-left">
+        <p class="footer-location">Proyecto académico · Enero de 2023, Brasil</p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-label">Fuente de los datos</p>
+        <p>
+          <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/producao-de-petroleo-e-gas-natural-por-poco" target="_blank" rel="noopener noreferrer">
+            ANP (Brasil) — Dados Abertos
+          </a>
+          <br>Datos agregados por Estado
+        </p>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /app-main -->
+  </div><!-- /app-shell -->
+  <script defer src="../../assets/js/fondo-sismica.js"></script>
+</body>
+</html>

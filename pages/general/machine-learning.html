@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sección 4.3.2 Machine Learning: modelo multivariable para predecir la producción de óleo por pozo (enero–diciembre de 2023).">
+  <title>Machine Learning · Producción de petróleo terrestre en Brasil</title>
+  <script>
+    (function () {
+      try { if (localStorage.getItem('sidebar-expanded') === '1') document.documentElement.classList.add('sidebar-expanded'); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/css/estadistica-inferencial.css">
+  <link rel="stylesheet" href="../../assets/css/regresion.css">
+  <link rel="stylesheet" href="../../assets/css/ml.css">
+  <script defer src="../../assets/js/plotly.min.js"></script>
+  <script defer src="../../assets/js/common.js"></script>
+  <script defer src="../../assets/js/sidebar.js"></script>
+  <script defer src="../../assets/js/aviso.js"></script>
+  <script defer src="../../assets/js/main.js"></script>
+</head>
+<body class="has-sidebar">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación lateral">
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Alternar menú lateral" aria-expanded="false" aria-controls="sidebar">
+        <span class="sidebar-toggle-icon" aria-hidden="true">☰</span>
+      </button>
+      <a class="sidebar-brand" href="../../index.html" aria-label="Terra, inicio">
+        <img class="sidebar-logo" src="../../assets/img/bandera-brasil.svg" alt="" aria-hidden="true" />
+        <span class="sidebar-brand-text">
+          <span class="sidebar-title">Terra</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Navegación lateral">
+        <ul class="sidebar-list">
+          <li>
+            <a class="sidebar-link" href="../../index.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.4V20h13v-9.6"/></svg>
+              <span class="sidebar-link-label">Inicio</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="introduccion.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5Z"/></svg>
+              <span class="sidebar-link-label">Introducción</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="mapa.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14m6-12v14"/></svg>
+              <span class="sidebar-link-label">Mapa interactivo</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../estadistica/estadistica.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6H7l6 6-6 6h11"/></svg>
+              <span class="sidebar-link-label">Estadística Descriptiva</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="../estadistica/estadistica-inferencial.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M5 20c2-9 4-14 7-14s5 5 7 14"/><path d="M12 6v14"/></svg>
+              <span class="sidebar-link-label">Estadística Inferencial</span>
+            </a>
+          </li>
+          </li>
+            <a class="sidebar-link" href="../regresiones/regresion.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M4 20V4"/><circle cx="8" cy="15" r="1.2"/><circle cx="12" cy="11" r="1.2"/><circle cx="17" cy="9" r="1.2"/><path d="M6 17 19 6"/></svg>
+              <span class="sidebar-link-label">Regresión</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link is-active" href="machine-learning.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.5"/><circle cx="6" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="12" cy="20" r="1.5"/><path d="M10.2 10.2 7.3 7.3M13.8 10.2l2.9-2.9M12 14.5v4"/></svg>
+              <span class="sidebar-link-label">Machine Learning</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="conclusiones.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 9.5 17 19 7"/></svg>
+              <span class="sidebar-link-label">Conclusiones</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="herramientas.html">
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.7-7.7"/><path d="M4 4l5 5"/></svg>
+              <span class="sidebar-link-label">Herramientas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+      <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+      <header class="site-header">
+        <div class="container header-inner">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <a class="brand" href="../../index.html" aria-label="Terra, inicio">
+            
+            <span class="brand-word">Terra</span>
+            <span class="brand-caption">Proyecto de Estadística</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="contenido">
+        <section class="page-hero" aria-labelledby="pagina-titulo">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+            <source src="../../assets/video/video-machine.mp4" type="video/mp4">
+            Tu navegador no admite la reproducción de este video.
+          </video>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="container hero-content">
+            <p class="section-kicker">04 / 4.3.2</p>
+            <h1 id="pagina-titulo">Machine Learning</h1>
+            <p class="aside-meta">Random Forest y Gradient Boosting · Brasil, 2023</p>
+            <p class="page-lead">Predicción de la producción de óleo del pozo en el mes siguiente a partir de variables del pozo en el mes actual y en el anterior.</p>
+          </div>
+        </section>
+
+        <section class="section resumen-clave" aria-labelledby="resumen-clave-titulo">
+          <div class="container">
+            <p class="section-kicker">En números</p>
+            <h2 id="resumen-clave-titulo" class="subsection-title">Principales resultados</h2>
+            <dl class="stat-metrics resumen-metrics">
+              <div><dt>58.302 pares pozo-mes</dt><dd>Entrenamiento y prueba con los doce meses de 2023</dd></div>
+              <div><dt>Prueba: oct–dic de 2023</dt><dd>Los tres últimos meses, evaluados de forma independiente</dd></div>
+              <div><dt>Regresión: Random Forest</dt><dd>R² en log = 0,853 (el modelo base obtiene 0,827)</dd></div>
+              <div><dt>Clasificación: Gradient Boosting</dt><dd>Detecta con antelación el 55 % de los pozos que dejan de producir óleo</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section" id="regresion-card" aria-labelledby="regresion-card-titulo">
+          <div class="container">
+            <p class="section-kicker">Regresión: ¿cuánto óleo producirá un pozo al mes siguiente?</p>
+            <h2 id="regresion-card-titulo" class="subsection-title">Predicción de la producción continua</h2>
+            <div class="method-card">
+              <h3>Pregunta central</h3>
+              <p>¿Cuánto óleo producirá un pozo en el mes siguiente (bbl/día)?</p>
+              <dl class="stat-metrics">
+                <div><dt>Modelo seleccionado</dt><dd>Random Forest</dd></div>
+                <div><dt>R² en log</dt><dd>0,853</dd></div>
+                <div><dt>MAE frente al modelo base</dt><dd>1,5 % de mejora</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="section cream" id="clasificacion-card" aria-labelledby="clasificacion-card-titulo">
+          <div class="container">
+            <p class="section-kicker">Clasificación: ¿producirá óleo un pozo al mes siguiente?</p>
+            <h2 id="clasificacion-card-titulo" class="subsection-title">Predicción de cambios en la producción</h2>
+            <div class="method-card">
+              <h3>Pregunta central</h3>
+              <p>¿Tendrá óleo un pozo el mes siguiente (clase: sin óleo / con óleo)?</p>
+              <dl class="stat-metrics">
+                <div><dt>Modelo seleccionado</dt><dd>Gradient Boosting</dd></div>
+                <div><dt>Pozos detectados a tiempo</dt><dd>55 % (167 de 304)</dd></div>
+                <div><dt>Clase de interés</dt><dd>Sin óleo</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="datos-metodo" aria-labelledby="datos-metodo-titulo">
+          <div class="container">
+            <p class="section-kicker">Datos y metodología</p>
+            <h2 id="datos-metodo-titulo" class="subsection-title">Información del análisis</h2>
+            <div class="table-scroll">
+              <table class="data-table">
+                <caption>Variables predictoras</caption>
+                <thead><tr><th scope="col">Variable</th><th scope="col">Descripción</th></tr></thead>
+                <tbody>
+                  <tr><td>oleo</td><td>Producción de óleo del pozo en el mes t (bbl/día)</td></tr>
+                  <tr><td>condensado</td><td>Condensado en el mes t (bbl/día)</td></tr>
+                  <tr><td>gas</td><td>Gas natural total en el mes t (Mm³/día)</td></tr>
+                  <tr><td>agua</td><td>Agua en el mes t (bbl/día)</td></tr>
+                  <tr><td>horas</td><td>Horas de producción en el mes t</td></tr>
+                  <tr><td>api</td><td>Grado API del crudo</td></tr>
+                  <tr><td>oleo_ant</td><td>Óleo del mes anterior, t − 1 (bbl/día)</td></tr>
+                  <tr><td>horas_ant</td><td>Horas de producción en el mes anterior, t − 1</td></tr>
+                  <tr><td>presente_ant</td><td>Indica si el pozo aparecía en t − 1 (1/0)</td></tr>
+                  <tr><td>pozos_campo</td><td>Número de pozos de su campo en el mes t</td></tr>
+                  <tr><td>estado</td><td>Estado donde se ubica el pozo</td></tr>
+                  <tr><td>bacia</td><td>Cuenca a la que pertenece</td></tr>
+                  <tr><td>operador</td><td>Empresa operadora</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section cream" id="notebooks" aria-labelledby="notebooks-titulo">
+          <div class="container">
+            <p class="section-kicker">Notebooks</p>
+            <h2 id="notebooks-titulo" class="subsection-title">Proyectos en Google Colab</h2>
+            <p>Los notebooks producen los datos JSON y permiten reproducir los resultados.</p>
+            <div class="colab-cards">
+              <div class="colab-card">
+                <a href="https://colab.research.google.com/drive/1t54nnWKFG3VpGG9Cr4hSeT6RBh7oEtzi?usp=sharing" target="_blank" rel="noopener" class="colab-link">
+                  <svg class="colab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.25c2.71 0 4.92 2.2 4.92 4.92v4.92h-2.15c.57-.98.83-2.22.83-3.85 0-1.49-.55-2.65-1.38-3.55v-1.88c0-.31-.03-.62-.08-.93L12 3.3l-1.07.95c-.13.25-.3.5-.5.73-.5 1.46-.88 2.86-1.42 3.98l.004.21c0 1.06.86 1.93 1.92 1.93s1.92-.87 1.92-1.93c0-.26 0-.51-.004-.76l-.004-.21c-.54-1.13-1.25-2.1-.93-3.42 0-.65.37-1.19.85-1.55M12 8l-1.46 2.58.015 1.25h3.13l.015-1.25L12 8zM12 1.875C6.48 1.875 1.875 6.48 1.875 12s4.605 10.125 10.125 10.125 10.125-4.605 10.125-10.125S17.515 1.875 12 1.875z"/></svg>
+                  <span>Regresión</span>
+                </a>
+              </div>
+              <div class="colab-card">
+                <a href="https://colab.research.google.com/drive/10OLvLHJ0_awf7DrKdBrOLv8wGcsf124s?usp=sharing" target="_blank" rel="noopener" class="colab-link">
+                  <svg class="colab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.25c2.71 0 4.92 2.2 4.92 4.92v4.92h-2.15c.57-.98.83-2.22.83-3.85 0-1.49-.55-2.65-1.38-3.55v-1.88c0-.31-.03-.62-.08-.93L12 3.3l-1.07.95c-.13.25-.3.5-.5.73-.5 1.46-.88 2.86-1.42 3.98l.004.21c0 1.06.86 1.93 1.92 1.93s1.92-.87 1.92-1.93c0-.26 0-.51-.004-.76l-.004-.21c-.54-1.13-1.25-2.1-.93-3.42 0-.65.37-1.19.85-1.55M12 8l-1.46 2.58.015 1.25h3.13l.015-1.25L12 8zM12 1.875C6.48 1.875 1.875 6.48 1.875 12s4.605 10.125 10.125 10.125 10.125-4.605 10.125-10.125S17.515 1.875 12 1.875z"/></svg>
+                  <span>Clasificación</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section cream" id="restricciones" aria-labelledby="restricciones-titulo">
+          <div class="container">
+            <p class="section-kicker">Restricciones</p>
+            <h2 id="restricciones-titulo" class="subsection-title">Limitaciones generales</h2>
+            <ul class="lista-restricciones">
+              <li><strong>Evaluación temporal:</strong> los modelos se seleccionaron en septiembre y se evaluaron una única vez entre octubre y diciembre. No se reentrenaron con los datos de prueba.</li>
+              <li><strong>Solo pozos que siguen reportando:</strong> no predice cierres ni pozos nuevos; únicamente considera pozos con producción reportada en los tres meses posteriores.</li>
+              <li><strong>Un solo año:</strong> los resultados corresponden a 2023 y no se garantiza que se mantengan en otros años.</li>
+              <li><strong>Asociación, no causalidad:</strong> el modelo identifica asociaciones entre variables, pero la producción de un pozo depende de muchos factores no incluidos.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section cream" id="comunicacion" aria-labelledby="comunicacion-titulo">
+          <div class="container">
+            <p class="section-kicker">Resultados en lenguaje sencillo</p>
+            <h2 id="comunicacion-titulo" class="subsection-title">Tarjetas para comunicar</h2>
+            <dl class="stat-metrics resumen-metrics">
+              <div><dt class="cifra">3,4 bbl/día</dt><dt class="titulo">Error medio</dt><dd class="texto">En promedio, la predicción del mes siguiente se aleja 3,4 barriles por día del valor real (un pozo típico produce alrededor de 5,8 bbl/día).</dd></div>
+              <div><dt class="cifra">6 de cada 10</dt><dt class="titulo">Pozos con buena estimación</dt><dd class="texto">En 6 de cada 10 pozos productores, la predicción se aparta menos de un 30 % del valor real.</dd></div>
+              <div><dt class="cifra">1,5 %</dt><dt class="titulo">Mejora frente al pronóstico simple</dt><dd class="texto">Suponer que el pozo repite la producción de este mes ya es una buena predicción. El modelo (Random Forest) reduce el error un 1,5 %: ayuda, aunque poco.</dd></div>
+              <div><dt class="cifra">Producción actual</dt><dt class="titulo">La variable más influyente</dt><dd class="texto">La producción de este mes es la que más pesa en la predicción. Le siguen la del mes anterior y las horas trabajadas en el mes actual. La producción de un pozo cambia poco de un mes a otro.</dd></div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-row">
+          <div>
+            <p class="footer-location">Proyecto académico · Enero de 2023, Brasil</p>
+          </div>
+          <div>
+            <p class="footer-label">Fuente de los datos</p>
+            <p>ANP (Brasil) · Datos agregados por pozo y Estado</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script defer src="../../assets/js/fondo-sismica.js"></script>
+</body>
+</html>
