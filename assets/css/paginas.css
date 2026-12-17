@@ -1,0 +1,132 @@
+/* Estilos de conclusiones y herramientas */
+.lista-simple { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
+.lista-simple li + li { margin-top: 8px; }
+/* Conclusiones 4.1: las tarjetas de variable muestran un párrafo, así que
+   necesitan más ancho que las miniaturas de 4.1.3. */
+.conclusiones-variables .tarjetas-variables { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.conclusiones-variables .tarjeta-variable-descripcion { font-size: 13.5px; line-height: 1.7; }
+.method-grid article.method-card { background: #FFFFFF; }
+.section.cream .method-grid article.method-card { background: #FFFFFF; }
+.stat-scope { overflow-wrap: anywhere; }
+.code-block { margin: 16px 0; padding: 18px 20px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; max-width: 100%; font-size: 13px; line-height: 1.7; color: var(--ink); }
+/* Integrantes (también usado por la tarjeta de herramientas.html) */
+.member-grid {
+  list-style: none;
+  margin: 84px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 64px 16px;
+}
+.member-grid > li { min-width: 0; }
+
+.member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  padding: 62px 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e3dacb;
+  border-radius: 14px;
+  color: #122620;
+  text-align: center;
+  box-sizing: border-box;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s ease;
+}
+.member-card:hover,
+.member-card:focus-within {
+  transform: translateY(-6px);
+  border-color: #8a6b47;
+  box-shadow: 0 18px 34px rgba(138, 107, 71, .16);
+}
+
+.member-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+.member-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.member-card-link:focus-visible { outline: none; }
+.member-card-link:focus-visible::after { outline: 3px solid #8a6b47; outline-offset: 4px; }
+
+.avatar-wrapper {
+  position: absolute;
+  top: -54px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 108px;
+  height: 108px;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: #efe7da;
+  box-shadow: 0 8px 18px rgba(138, 107, 71, .18);
+  transform: translateX(-50%);
+  transition: transform .35s ease, background-color .35s ease;
+}
+.member-card:hover .avatar-wrapper,
+.member-card:focus-within .avatar-wrapper,
+.avatar-wrapper:hover {
+  background: #e6dac6;
+  transform: translateX(-50%) scale(1.04);
+}
+.avatar-svg { display: block; width: 100px; height: 100px; overflow: visible; }
+
+.member-name { font-family: var(--serif); font-size: 19px; line-height: 1.25; color: #122620; overflow-wrap: anywhere; }
+.member-role { font-size: 12px; line-height: 1.5; color: #525c58; }
+.member-email {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8a6b47;
+  overflow-wrap: anywhere;
+}
+.member-email:hover,
+.member-email:focus-visible { color: #122620; text-decoration: underline; }
+
+@media (max-width: 1000px) { .member-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .member-grid { grid-template-columns: 1fr; } .code-block { padding: 14px; font-size: 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .member-card, .avatar-wrapper { transition: none; }
+  .member-card:hover, .member-card:focus-within { transform: none; }
+  .member-card:hover .avatar-wrapper,
+  .member-card:focus-within .avatar-wrapper,
+  .avatar-wrapper:hover { background: #efe7da; transform: translateX(-50%); }
+}
+
+/* Fondo en canvas: contenedores generales transparentes; el hero con video
+   conserva su fondo y superposición originales. */
+html.fondo-curvas body,
+html.fondo-curvas main,
+html.fondo-curvas .app-main,
+html.fondo-curvas .wrap,
+html.fondo-curvas .section:not(.page-hero):not(.hero):not(.video-hero) {
+  background: transparent;
+}
+html.fondo-curvas .hero,
+html.fondo-curvas .video-hero,
+html.fondo-curvas .page-hero {
+  position: relative !important;
+  z-index: 2 !important;
+}

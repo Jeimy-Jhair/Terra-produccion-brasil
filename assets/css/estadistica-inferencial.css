@@ -1,0 +1,275 @@
+@import url("styles.css");
+
+body { color: var(--ink-soft); }
+
+/* Estadística inferencial: componentes de la página construidos sobre la
+   paleta y los tokens del design system (css/styles.css). El design system es
+   la fuente de verdad: este archivo solo aporta lo específico de la inferencial. */
+
+/* Hero de página */
+.page-hero { background: var(--basin); color: var(--white); padding: 64px 0 56px; position: relative; overflow: hidden; }
+.page-hero .container { position: relative; z-index: 1; }
+.page-hero .section-kicker { color: #F2C14E; }
+.page-hero .section-kicker::before { background: currentColor; }
+.page-hero h1 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 56px); font-weight: 500; line-height: 1.02; letter-spacing: -0.04em; color: var(--white); animation: rise 0.85s var(--ease) both; animation-delay: 0.12s; }
+.page-hero .aside-meta { margin-top: 10px; color: rgba(248, 249, 243, 0.85); font-size: 13px; }
+.page-hero .page-lead { margin-top: 18px; max-width: 680px; color: rgba(248, 249, 243, 0.95); font-size: 16px; line-height: 1.75; }
+
+/* Secciones */
+.section { background: var(--paper-2); }
+.section.cream { background: var(--paper); }
+.section.cream .method-card, .section.cream .method-card.teal, .section.cream .chart-card, .section.cream .table-scroll, .section.cream .frame-note, .section.cream .pending-card { background: var(--paper-2); }
+.section.cream .data-table th, .section.cream .data-table tfoot td, .section.cream .data-table tbody tr:hover, .section.cream .calculator-fields input, .section.cream .calculator-fields select, .section.cream .calculator-result, .section.cream .vad-domain span, .section.cream .test-decision.is-accept { background: var(--paper); }
+.section h2 { margin-top: 16px; color: var(--ink); }
+.section-intro { margin-top: 14px; max-width: 720px; color: var(--ink-soft); line-height: 1.75; }
+
+/* Notas destacadas */
+.frame-note { margin-top: 24px; padding: 20px 22px; background: var(--paper); border-left: 3px solid var(--oil); border-radius: 0 10px 10px 0; font-size: 14px; color: var(--ink-soft); line-height: 1.75; }
+.frame-note strong { color: var(--ink); }
+
+/* Tarjetas de método */
+.method-grid article.method-card { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--oil); border-radius: 12px; padding: 28px; min-width: 0; }
+.method-grid article.method-card.teal { border-top-color: var(--basin-2); background: var(--paper-2); }
+.method-grid article .method-card-tag { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--oil-deep); }
+.method-grid article.method-card p { max-width: 46ch; }
+.method-grid article.method-card .method-symbolic { margin: 16px 0 12px; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; font-family: Georgia, serif; font-size: clamp(18px, 2.2vw, 24px); color: var(--ink); overflow-wrap: anywhere; max-width: none; }
+.method-grid article.method-card .stat-notation { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; max-width: none; }
+
+/* Tablas de distribución de frecuencias */
+.table-scroll { margin-top: 18px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.data-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
+.data-table caption { caption-side: top; text-align: left; padding: 16px 18px; font-size: 13px; color: var(--ink-soft); }
+.data-table th, .data-table td { padding: 12px 16px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.data-table th { border-top: 0; background: var(--paper-2); font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--oil-deep); }
+.data-table tbody tr:hover { background: var(--paper-2); }
+.data-table .numero { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-table tfoot td { border-top: 2px solid var(--line); font-weight: 650; background: var(--paper-2); }
+.tdf-subtitle { margin-top: 34px; font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--ink); }
+
+/* Gráficas */
+.chart-card { margin-top: 22px; padding: 24px 24px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.chart-card .section-kicker { margin-bottom: 4px; }
+.chart-card .chart-title { margin-top: 8px; font-family: var(--serif); font-size: 20px; color: var(--ink); }
+.chart-box { width: 100%; height: 380px; min-width: 0; overflow: hidden; margin-top: 10px; }
+.chart-box-tall { height: 420px; }
+
+/* Pruebas de ajuste y decisiones */
+.test-metrics { margin-top: 18px; }
+.test-decision { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 650; }
+.test-decision.is-reject { background: var(--basin); color: var(--white); }
+.test-decision.is-accept { background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); }
+.decision-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.data-table tbody tr.is-best td { background: rgba(140, 109, 70, 0.08); font-weight: 650; }
+
+/* Modelo continuo: restricciones */
+.restriction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 24px; }
+
+/* Las tarjetas de restricciones no viven dentro de .method-grid, así que
+   heredaban el fondo blanco de .section.cream .method-card pero se quedaban
+   sin marco, radio ni padding. Se replican aquí los mismos estilos de tarjeta. */
+.restriction-grid article.method-card { background: #FFFFFF; border: 1px solid var(--line); border-top: 3px solid var(--oil); border-radius: 12px; padding: 28px; min-width: 0; }
+.restriction-grid article .method-card-tag { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--oil-deep); }
+.restriction-grid article.method-card p { max-width: 46ch; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+
+/* Calculadoras */
+.calculator-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.calculator-fields label { display: grid; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+.calculator-fields input, .calculator-fields select { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-2); color: var(--ink); font: inherit; }
+.calculator-fields input:focus-visible, .calculator-fields select:focus-visible { outline: 3px solid var(--oil-deep); outline-offset: 2px; }
+.calculator-result { margin-top: 14px !important; padding: 12px 14px; border-radius: 8px; background: var(--paper-2); font-weight: 650; color: var(--ink) !important; }
+
+/* Dominio de X (0 a 31 días) */
+.vad-domain { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.vad-domain span { min-width: 32px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-2); font-family: var(--sans); font-size: 12px; text-align: center; color: var(--ink); }
+
+/* Tarjeta pendiente */
+.pending-card { margin-top: 20px; padding: 22px 24px; border: 1px dashed var(--line); border-radius: 12px; background: var(--paper); color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.pending-card strong { color: var(--ink); }
+
+/* ============================================================
+   Índice lateral fijo de la inferencial (sección 4.2)
+   ============================================================ */
+
+/* Regresión también usa .inferencial-cuerpo pero no incluye el índice, así
+   que el layout de dos columnas se limita a .con-indice. */
+.inferencial-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.inferencial-secciones { min-width: 0; width: 100%; max-width: none; }
+
+/* Móvil y tablet: el índice es una barra plegable pegada bajo la cabecera. */
+.indice-lateral { position: sticky; top: 76px; z-index: 5; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+.indice-lateral details { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+.indice-lateral summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oil-deep); cursor: pointer; list-style: none; }
+.indice-lateral summary::-webkit-details-marker { display: none; }
+.indice-lateral summary::after { content: "▾"; font-size: 14px; transition: transform 0.2s; }
+.indice-lateral details[open] summary::after { transform: rotate(180deg); }
+.indice-contenido { max-height: 60vh; overflow-y: auto; padding-bottom: 16px; }
+.indice-grupo + .indice-grupo { margin-top: 18px; }
+.indice-grupo-titulo { margin: 0 0 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+.indice-lista { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+.indice-lista a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 6px; margin-left: -1px; padding: 7px 10px 7px 12px; border-left: 2px solid transparent; font-size: 13px; line-height: 1.4; color: var(--ink-soft); text-decoration: none; }
+.indice-lista a:hover { color: var(--ink); background: rgba(11, 34, 30, 0.05); }
+.indice-lista a.is-active, .indice-lista a[aria-current="location"] { border-left-color: var(--oil); background: rgba(140, 109, 70, 0.08); color: var(--ink); font-weight: 600; }
+.indice-numero { font-family: var(--sans); font-size: 11px; color: var(--oil-deep); padding-top: 1px; }
+.indice-estado { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--paper); font-size: 11px; font-weight: 600; color: var(--ink-soft); vertical-align: 1px; }
+
+/* Escritorio y portátiles: el índice va como columna fija a la derecha. */
+@media (min-width: 900px) {
+  .inferencial-cuerpo.con-indice { grid-template-columns: minmax(0, 1fr) clamp(220px, 20vw, 280px); align-items: start; }
+
+  .con-indice .indice-lateral { grid-column: 2; grid-row: 1; top: 88px; max-height: calc(100vh - 104px); margin: 28px 24px 28px 0; padding: 20px 14px 20px 18px; overflow-y: auto; background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; }
+  .con-indice .inferencial-secciones { grid-column: 1; grid-row: 1; }
+  .con-indice .indice-lateral details { width: auto; }
+  .con-indice .indice-lateral summary { cursor: default; pointer-events: none; }
+  .con-indice .indice-lateral summary::after { display: none; }
+  .con-indice .indice-contenido { max-height: none; overflow: visible; padding-bottom: 0; }
+  /* Las secciones comparten el ancho con el índice. */
+  .con-indice .inferencial-secciones .container { width: calc(100% - 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indice-lateral summary::after { transition: none; }
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .chart-box { height: 320px; }
+}
+
+/* Revisión: tarjetas blancas sobre el fondo tierra claro (#F5F0E6) para que resalten. */
+.section, .section.cream { background: var(--paper); }
+.method-grid article.method-card,
+.method-grid article.method-card.teal,
+.section.cream .method-card,
+.section.cream .method-card.teal,
+.chart-card,
+.section.cream .chart-card,
+.table-scroll,
+.section.cream .table-scroll,
+.var-card { background: #FFFFFF; }
+.section + .section { border-top: 1px solid var(--line); }
+
+/* Encabezados de fila: sin mayúsculas, a diferencia de los de columna. */
+.data-table tbody th { background: transparent; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.data-table tbody th[scope="colgroup"] { background: var(--paper-2); color: var(--oil-deep); font-size: 12px; letter-spacing: 0.06em; }
+.data-table .fila-total th, .data-table .fila-total td { font-weight: 650; border-top: 2px solid var(--line); }
+.tabla-variables { min-width: 1280px; font-size: 13px; }
+.tabla-variables td, .tabla-variables th { padding: 10px 12px; }
+
+/* Resumen inicial con las cifras clave. */
+.resumen-clave { padding-top: 48px; padding-bottom: 48px; }
+.resumen-metrics { margin-top: 20px; }
+
+/* Optimización de renderizado para las métricas animadas en la inferencial:
+   - font-variant-numeric: tabular-nums evita que los números desplacen
+     el texto circundante al cambiar de ancho (ej. 999 → 1.000).
+   - will-change + transform: translateZ(0) activa la aceleración de hardware
+     en el compositor GPU, haciendo la animación más fluida a 60 FPS. */
+.stat-metrics .metric-value {
+  font-variant-numeric: tabular-nums;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  transition-property: transform, opacity;
+}
+
+/* Tarjetas desplegables por variable o modelo (elemento details). */
+.var-card { margin-top: 16px; border: 1px solid var(--line); border-left: 3px solid var(--oil); border-radius: 12px; padding: 0 20px; }
+.var-card > summary { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; padding: 18px 28px 18px 0; cursor: pointer; list-style: none; position: relative; }
+.var-card > summary::-webkit-details-marker { display: none; }
+.var-card > summary::after { content: "+"; position: absolute; right: 0; top: 16px; font-size: 22px; line-height: 1; color: var(--oil-deep); }
+.var-card[open] > summary::after { content: "−"; }
+.var-card > summary:focus-visible { outline: 2px solid var(--oil); outline-offset: 4px; border-radius: 6px; }
+.var-card-tipo { grid-column: 1 / -1; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--oil-deep); }
+.var-card-titulo { font-family: var(--serif); font-size: 20px; color: var(--ink); }
+.var-card-preview { font-size: 14px; color: var(--ink-soft); }
+.var-card[open] { padding-bottom: 18px; }
+.var-card .table-scroll { margin-top: 4px; }
+.var-card-veredicto { font-variant-numeric: tabular-nums; }
+
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+
+@media (max-width: 1000px) {
+  .chart-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .var-card { padding: 0 14px; }
+  .var-card > summary { grid-template-columns: minmax(0, 1fr); }
+  .restriction-grid article.method-card { padding: 22px; }
+}
+
+/* Fondo en canvas: contenedores generales transparentes; el hero con video
+   conserva su fondo y superposición originales. */
+html.fondo-curvas body,
+html.fondo-curvas main,
+html.fondo-curvas .app-main,
+html.fondo-curvas .wrap,
+html.fondo-curvas .section:not(.page-hero):not(.hero):not(.video-hero) {
+  background: transparent;
+}
+html.fondo-curvas .hero,
+html.fondo-curvas .video-hero,
+html.fondo-curvas .page-hero {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* ============================================================
+   Galería de modelos de probabilidad (4.2)
+   Cuadrícula de tarjetas: cabecera crema con la ilustración SVG y
+   cuerpo blanco con el nombre, la variable y el enlace.
+   ============================================================ */
+.modelos-seccion { background: #F5F0E6; }
+.modelos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 26px; }
+
+.modelo-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #E4DDCE;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(14, 47, 41, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.modelo-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(14, 47, 41, 0.11); }
+
+.modelo-card-figura { padding: 16px 16px 0; background: #FAF7F2; border-bottom: 1px solid #EFE9DC; }
+.modelo-insignia {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--insignia-fondo);
+  color: var(--insignia-color);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.modelo-svg { display: block; width: 100%; height: auto; margin-top: 4px; }
+
+.modelo-card-cuerpo { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 18px 20px 20px; }
+.modelo-card-titulo { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; color: #0e2f29; }
+.modelo-card-variable { margin: 0; font-size: 13px; color: #4A5B56; }
+.modelo-card-enlace {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 10px;
+  border-bottom: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0e2f29;
+  text-decoration: none;
+}
+.modelo-card-enlace:hover { border-bottom-color: #e6a82e; }
+
+@media (max-width: 1000px) {
+  .modelos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .modelos-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modelo-card { transition: none; }
+  .modelo-card:hover { transform: none; }
+}
